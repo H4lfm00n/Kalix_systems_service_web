@@ -1,235 +1,189 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Code2, BrainCircuit, Cloud, ShieldCheck } from 'lucide-react'
 import Seo from '../components/Seo'
-import Reveal from '../components/Reveal'
-import { SERVICES, PROCESS_STEPS, CASE_STUDIES } from '../data/content'
-
-const ICONS = { Code2, BrainCircuit, Cloud, ShieldCheck }
+import Hero3D from '../components/Hero3D'
+import { INDUSTRIES, BUILDS, NOTES, PROCESS_STEPS, FOUNDERS } from '../data/content'
 
 export default function Home() {
   return (
     <>
       <Seo
-        title="Services"
-        description="Custom software, AI & machine learning, cloud infrastructure, and cybersecurity engineering for mission-critical operations. Start a project with KĀLIX Systems."
+        title="Custom software for manufacturers, practices, real estate and AEC"
+        description="KĀLIX Services designs and builds internal tools, client portals, integrations, dashboards and training platforms for manufacturers, law firms and clinics, real estate firms, and architecture & engineering practices."
       />
 
-      {/* Hero */}
-      <section className="relative min-h-[90vh] flex items-center justify-center px-6 md:px-8 pt-24 overflow-hidden bg-white">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(0,0,0,0.04),transparent)] pointer-events-none z-0" />
-        <div className="max-w-content mx-auto w-full relative z-10 text-center">
-          <Reveal>
-            <div className="text-xs tracking-[0.3em] uppercase text-black/40 mb-6 font-light">
-              Capabilities &amp; Services
-            </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-light tracking-tight mb-8">
-              Engineering the <span className="italic">impossible</span> for your business.
-            </h1>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="text-lg md:text-xl text-black/60 max-w-2xl mx-auto font-light tracking-wide leading-relaxed mb-12">
-              We build custom software, AI systems, cloud infrastructure, and security programs
-              for organizations that can&rsquo;t tolerate downtime — designed for high-friction
-              environments where edge cases are the norm.
+      <Hero3D />
+
+      <section className="section" id="industries">
+        <div className="wrap">
+          <div className="head rv">
+            <h2 className="h2" style={{ maxWidth: '17ch' }}>Four industries, learned from the inside.</h2>
+            <p className="lede" style={{ maxWidth: '42ch' }}>
+              We spend the first weeks with the people doing the work, so the software fits how your business actually runs.
             </p>
-          </Reveal>
-          <Reveal delay={0.24}>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                to="/contact"
-                className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-black text-white text-sm tracking-wide font-light hover:bg-black/85 transition-all duration-300"
-              >
-                Start a project
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                to="/services"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-black/20 text-sm tracking-wide font-light hover:bg-black hover:text-white transition-all duration-300"
-              >
-                Explore Services
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Positioning strip */}
-      <section className="py-16 md:py-20 px-6 md:px-8 bg-black text-white">
-        <div className="max-w-content mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
-          {[
-            {
-              title: 'High-Friction Environments',
-              desc: 'Systems engineered to perform under the most demanding conditions.',
-            },
-            {
-              title: 'Uptime Matters',
-              desc: 'Zero-tolerance architecture with reliability guarantees built in from day one.',
-            },
-            {
-              title: 'Edge Cases as Standard',
-              desc: 'Built to handle exceptions, not just happy paths.',
-            },
-          ].map((item, i) => (
-            <Reveal key={item.title} delay={i * 0.08}>
-              <div className="w-12 h-px bg-white/20 mb-6" />
-              <h3 className="text-xl font-light tracking-tight mb-3">{item.title}</h3>
-              <p className="text-sm text-white/60 leading-relaxed font-light tracking-wide">
-                {item.desc}
-              </p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Services overview */}
-      <section className="relative py-24 md:py-32 px-6 md:px-8 bg-white">
-        <div className="max-w-content mx-auto">
-          <Reveal>
-            <div className="text-xs tracking-[0.3em] uppercase text-black/40 mb-4 font-light">
-              What we do
-            </div>
-            <h2 className="font-display text-4xl md:text-5xl font-light tracking-tight max-w-2xl mb-16">
-              Four disciplines. One standard of reliability.
-            </h2>
-          </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-black/10">
-            {SERVICES.map((service, i) => {
-              const Icon = ICONS[service.icon]
-              return (
-                <Reveal key={service.id} delay={i * 0.06} className="bg-white">
-                  <Link
-                    to={`/services#${service.id}`}
-                    className="block bg-white p-10 md:p-12 h-full group hover:bg-[#fafafa] transition-colors"
-                  >
-                    <div className="flex justify-between items-start mb-10">
-                      <div className="w-12 h-12 border border-black/10 flex items-center justify-center bg-white group-hover:border-black/30 transition-colors">
-                        <Icon className="w-5 h-5 text-black/60" strokeWidth={1.5} />
-                      </div>
-                      <span className="text-xs tracking-[0.3em] text-black/20 font-light">
-                        {service.number}
-                      </span>
-                    </div>
-                    <h3 className="text-2xl font-light tracking-tight mb-4 group-hover:translate-x-1 transition-transform duration-300">
-                      {service.title}
-                    </h3>
-                    <p className="text-sm text-black/60 leading-relaxed font-light mb-6 max-w-md">
-                      {service.summary}
-                    </p>
-                    <span className="inline-flex items-center gap-2 text-sm tracking-wide font-light group-hover:gap-3 transition-all">
-                      Learn more <ArrowRight className="w-4 h-4" />
-                    </span>
-                  </Link>
-                </Reveal>
-              )
-            })}
           </div>
-        </div>
-      </section>
-
-      {/* Process teaser */}
-      <section className="relative py-24 md:py-32 px-6 md:px-8 bg-[#fafafa]">
-        <div className="max-w-content mx-auto">
-          <Reveal className="mb-20 text-center max-w-3xl mx-auto">
-            <div className="text-xs tracking-[0.3em] uppercase text-black/40 mb-4 font-light">
-              Partnership Model
-            </div>
-            <h2 className="font-display text-4xl md:text-5xl font-light tracking-tight">
-              How we deliver the impossible.
-            </h2>
-          </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4 relative">
-            <div className="hidden md:block absolute top-6 left-0 right-0 h-px bg-black/10 z-0" />
-            {PROCESS_STEPS.map((step, i) => (
-              <Reveal key={step.number} delay={i * 0.08} className="relative z-10">
-                <div className="w-12 h-12 bg-white border border-black flex items-center justify-center text-sm font-display mb-6 mx-auto md:mx-0">
-                  {step.number}
+          <div className="ind">
+            {INDUSTRIES.map((ind, i) => (
+              <Link key={ind.id} className="icard rv" to={`/services#${ind.id}`}>
+                <img id={`still-${i}`} src={ind.still} alt={ind.alt} loading="lazy" />
+                <span className="no">{ind.code}</span>
+                <div className="cap">
+                  <div>
+                    <h3>{ind.name}</h3>
+                    <p>{ind.summary}</p>
+                  </div>
+                  <span className="go" aria-hidden="true">→</span>
                 </div>
-                <h3 className="text-xl font-light tracking-tight mb-3 text-center md:text-left">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-black/60 leading-relaxed font-light text-center md:text-left">
-                  {step.description}
-                </p>
-              </Reveal>
+              </Link>
             ))}
           </div>
-          <Reveal className="mt-16 text-center">
-            <Link
-              to="/process"
-              className="inline-flex items-center gap-2 text-sm tracking-wide font-light hover:gap-3 transition-all"
-            >
-              See our full process <ArrowRight className="w-4 h-4" />
-            </Link>
-          </Reveal>
         </div>
       </section>
 
-      {/* Case studies teaser */}
-      <section className="relative py-24 md:py-32 px-6 md:px-8 bg-[#0a0a0a] text-white">
-        <div className="max-w-content mx-auto">
-          <Reveal className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <section className="section build" id="build">
+        <div className="wrap">
+          <div className="bgrid">
             <div>
-              <div className="text-xs tracking-[0.3em] uppercase text-white/40 mb-4 font-light">
-                Proof of Work
-              </div>
-              <h2 className="font-display text-4xl md:text-5xl font-light tracking-tight max-w-xl">
-                Deployed in the field, not just the pitch deck.
-              </h2>
+              <p className="kicker">What we build</p>
+              <h2 className="h2">One system, shaped around the work.</h2>
+              <ul className="kinds">
+                {BUILDS.map((b) => (
+                  <li key={b.title}><b>{b.title}</b><span>{b.desc}</span></li>
+                ))}
+              </ul>
             </div>
-            <Link
-              to="/case-studies"
-              className="inline-flex items-center gap-2 text-sm tracking-wide font-light hover:gap-3 transition-all text-white/70 hover:text-white"
-            >
-              View all case studies <ArrowRight className="w-4 h-4" />
-            </Link>
-          </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10">
-            {CASE_STUDIES.map((cs, i) => (
-              <Reveal key={cs.id} delay={i * 0.08} className="bg-[#0a0a0a]">
-                <Link
-                  to={`/case-studies#${cs.id}`}
-                  className="block bg-[#0a0a0a] p-10 md:p-12 h-full border border-white/5 hover:border-white/20 transition-colors group"
-                >
-                  <span className="text-xs tracking-[0.3em] uppercase text-white/30 font-light">
-                    {cs.tag}
-                  </span>
-                  <h3 className="text-2xl font-light tracking-tight mt-4 mb-4 group-hover:translate-x-1 transition-transform duration-300">
-                    {cs.title}
-                  </h3>
-                  <p className="text-sm text-white/60 leading-relaxed font-light tracking-wide">
-                    {cs.description}
-                  </p>
-                </Link>
-              </Reveal>
+            <div className="stack" aria-hidden="true">
+              <div className="screen s1 par1">
+                <div className="bar2"><i /><i /><i /></div>
+                <div className="dash">
+                  <nav><b>Operations</b><span>Work orders</span><span>Quality</span><span>Inventory</span><span>Maintenance</span><span>Reports</span></nav>
+                  <main>
+                    <div className="kpis">
+                      <div><small>OUTPUT</small><b>1,284</b></div>
+                      <div><small>SCRAP</small><b>1.9%</b></div>
+                      <div><small>DOWNTIME</small><b>42m</b></div>
+                    </div>
+                    <svg viewBox="0 0 300 110" style={{ width: '100%', height: 'auto', display: 'block' }}>
+                      <g stroke="#EEEDE8"><path d="M0 20 H300 M0 50 H300 M0 80 H300" /></g>
+                      <path d="M0 90 L25 84 L50 86 L75 70 L100 74 L125 60 L150 64 L175 48 L200 52 L225 38 L250 42 L275 30 L300 26 L300 110 L0 110 Z" fill="#F4F2EE" />
+                      <path d="M0 90 L25 84 L50 86 L75 70 L100 74 L125 60 L150 64 L175 48 L200 52 L225 38 L250 42 L275 30 L300 26" fill="none" stroke="#121211" strokeWidth="1.6" />
+                      <circle cx="300" cy="26" r="3.5" fill="#EE4B08" />
+                    </svg>
+                    <div className="rows" style={{ marginTop: 6 }}>
+                      <div><span>WO-4821</span><span className="who">Bracket assembly</span><span className="chip ok">On track</span></div>
+                      <div><span>WO-4822</span><span className="who">Housing, rev B</span><span className="chip warn">Material</span></div>
+                    </div>
+                  </main>
+                </div>
+              </div>
+              <div className="screen s2 par2" style={{ padding: 16 }}>
+                <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                  <b style={{ fontSize: 13 }}>Client portal</b><span className="chip ok">Signed in</span>
+                </header>
+                <div className="rows">
+                  <div><span>Engagement letter</span><span /><span className="chip ok">Signed</span></div>
+                  <div><span>ID documents</span><span /><span className="chip acc">Upload</span></div>
+                  <div><span>Invoice #1042</span><span /><span className="chip">Pay</span></div>
+                  <div><span>Next meeting</span><span /><span className="chip">Tue 10:00</span></div>
+                </div>
+              </div>
+              <div className="screen s3 par3" style={{ padding: '16px 14px' }}>
+                <small className="mono" style={{ fontSize: 9.5, color: '#5E5E58' }}>MODULE 3 OF 5</small>
+                <b style={{ display: 'block', fontSize: 13, margin: '6px 0 10px', lineHeight: 1.25 }}>Lock-out / tag-out procedure</b>
+                <div className="bar" style={{ marginBottom: 12 }}><i style={{ width: '60%' }} /></div>
+                <div style={{ height: 70, borderRadius: 12, background: '#F1EFEA', marginBottom: 10 }} />
+                <div style={{ height: 34, borderRadius: 999, background: '#121211', color: '#F6F5F2', display: 'grid', placeItems: 'center', fontSize: 11.5 }}>Continue</div>
+              </div>
+            </div>
+          </div>
+          <div className="notes">
+            {NOTES.map((n) => (
+              <p key={n.title}><b>{n.title}</b>{n.desc}</p>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA band */}
-      <section className="relative py-24 md:py-32 px-6 md:px-8 bg-white text-black border-t border-black/10">
-        <div className="max-w-content mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-12">
-          <div>
-            <div className="text-xs tracking-[0.3em] uppercase text-black/40 mb-4 font-light">
-              Get started
-            </div>
-            <h2 className="font-display text-4xl md:text-5xl font-light tracking-tight max-w-xl">
-              Ready to build?
-            </h2>
-            <p className="text-sm text-black/60 mt-4 font-light tracking-wide max-w-md">
-              Tell us about your infrastructure needs and we&rsquo;ll get back to you within one
-              business day.
-            </p>
+      <section className="section" id="work">
+        <div className="wrap">
+          <div className="head rv">
+            <h2 className="h2">Selected work.</h2>
+            <Link className="link" to="/case-studies">All case studies →</Link>
           </div>
-          <Link
-            to="/contact"
-            className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-black text-white text-sm tracking-wide font-light hover:bg-black/85 transition-all duration-300 whitespace-nowrap w-fit"
-          >
-            Start a Conversation
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
+          <div className="works">
+            <Link className="wcard rv" to="/case-studies">
+              <div className="wmedia">
+                <span className="tag">Case study in progress</span>
+                <div className="screen lms" style={{ position: 'relative', padding: 18 }}>
+                  <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+                    <b style={{ fontSize: 14 }}>My training</b><span className="chip">3 due this month</span>
+                  </header>
+                  <div className="course"><span className="th">01</span><span className="tx"><b>Site induction</b><small>Completed · certificate issued</small></span><span className="chip ok">Done</span></div>
+                  <div className="course"><span className="th">02</span><span className="tx"><b>Lock-out / tag-out</b><small>Module 3 of 5</small></span><span className="chip acc">60%</span></div>
+                  <div className="course"><span className="th">03</span><span className="tx"><b>Forklift refresher</b><small>Practical sign-off with supervisor</small></span><span className="chip warn">Due 12 Dec</span></div>
+                </div>
+              </div>
+              <div className="meta"><span>W-01 · Training platform</span><span>Coming soon</span></div>
+              <h3>A custom learning platform for a client team</h3>
+              <p>Role-based courses, practical sign-offs and certification tracking, built around the client’s own procedures.</p>
+            </Link>
+            <Link className="wcard rv" to="/case-studies#plato">
+              <div className="wmedia">
+                <div className="screen" style={{ position: 'relative', padding: 18, width: '100%' }}>
+                  <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+                    <b style={{ fontSize: 14 }}>Tonight · Main site</b><span className="chip ok dotok">Open</span>
+                  </header>
+                  <div className="rows">
+                    <div><span>Tables</span><span className="who">18 of 24 seated</span><span className="chip">75%</span></div>
+                    <div><span>Rooms</span><span className="who">31 occupied · 4 to clean</span><span className="chip warn">4</span></div>
+                    <div><span>Stock</span><span className="who">2 items below par</span><span className="chip acc">Reorder</span></div>
+                  </div>
+                </div>
+              </div>
+              <div className="meta"><span>W-02 · Hospitality</span><span>PLATO</span></div>
+              <h3>Project PLATO: operations for restaurants and hotels</h3>
+              <p>Offline-first resource and operations management, scaling from one site to many.</p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section process" id="process">
+        <div className="wrap">
+          <p className="kicker">How we work</p>
+          <h2 className="h2" style={{ maxWidth: '16ch' }}>Measured twice. Built once.</h2>
+          <p className="lede" style={{ marginTop: 20 }}>The same four stages on every project, from a two-month integration to a year-long platform.</p>
+          <div className="track" aria-hidden="true"><i /></div>
+          <div className="steps">
+            {PROCESS_STEPS.map((s) => (
+              <div key={s.code}><small>{s.code}</small><h3>{s.title}</h3><p>{s.desc}</p></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section contact" id="contact">
+        <div className="wrap">
+          <div className="grid">
+            <div className="rv">
+              <h2>Tell us how your operation runs today<span className="dot">.</span></h2>
+              <p className="lede" style={{ marginBottom: 34 }}>
+                Send us the spreadsheet, the paper form, or the system everyone works around. We reply within one business day with questions and a rough approach.
+              </p>
+              <Link className="btn" to="/contact">Start a project <span className="ar" aria-hidden="true">→</span></Link>
+            </div>
+            <div className="rv">
+              <div className="people">
+                {FOUNDERS.map((f) => (
+                  <div className="person" key={f.email}>
+                    <small>{f.role}</small>
+                    <b>{f.name}</b>
+                    <a className="addr" href={`mailto:${f.email}`}>{f.email}</a>
+                  </div>
+                ))}
+              </div>
+              <p className="lede" style={{ marginTop: 26, fontSize: 16 }}>You talk to the people who design and build your system, from the first call to handover.</p>
+            </div>
+          </div>
         </div>
       </section>
     </>

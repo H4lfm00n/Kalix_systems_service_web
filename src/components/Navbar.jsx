@@ -1,104 +1,88 @@
-import { useState, useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 
-const NAV_LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/services', label: 'Services' },
-  { to: '/process', label: 'Process' },
-  { to: '/case-studies', label: 'Case Studies' },
+const LINKS = [
+  { to: '/#industries', label: 'Industries' },
+  { to: '/services', label: 'What we build' },
+  { to: '/case-studies', label: 'Work' },
+  { to: '/process', label: 'How we work' },
   { to: '/about', label: 'About' },
 ]
 
 export default function Navbar() {
+  const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => setSolid(window.scrollY > 40)
     onScroll()
-    window.addEventListener('scroll', onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'bg-white/80 backdrop-blur-md border-b border-black/5' : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-content mx-auto px-6 md:px-8 py-6 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3 hover:opacity-70 transition-opacity">
-          <span className="font-display text-sm tracking-[0.2em] uppercase font-light">
-            KĀLIX <span className="text-black/40">services</span>
-          </span>
-        </Link>
+  // Close the mobile menu on navigation and with Escape; lock page scroll while it is open.
+  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
-        <nav className="hidden md:flex items-center gap-10">
-          {NAV_LINKS.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.to === '/'}
-              className={({ isActive }) =>
-                `text-sm tracking-wide relative font-light hover:font-normal transition-all ${
-                  isActive ? 'font-normal' : ''
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <span className="relative pb-1">
-                  {link.label}
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-px bg-black" />
-                  )}
-                </span>
-              )}
-            </NavLink>
-          ))}
-          <Link
-            to="/contact"
-            className="text-sm tracking-wide font-light border border-black/20 px-5 py-2.5 hover:bg-black hover:text-white transition-all duration-300"
+  return (
+    <>
+    <header className={`nav${solid || open || pathname !== '/' ? ' solid' : ''}`}>
+      <div className="wrap">
+        <Link className="brand" to="/" aria-label="KĀLIX Services home">
+          <b>KĀLIX</b>
+          <span>/ services</span>
+        </Link>
+        <nav className="navlinks" aria-label="Primary">
+          {LINKS.map((l) =>
+            l.to.startsWith('/#') ? (
+              <Link key={l.to} to={l.to}>{l.label}</Link>
+            ) : (
+              <NavLink key={l.to} to={l.to} className={({ isActive }) => (isActive ? 'active' : undefined)}>
+                {l.label}
+              </NavLink>
+            )
+          )}
+        </nav>
+        <div className="navright">
+          <Link className="btn navcta" to="/contact">
+            Start a project <span className="ar" aria-hidden="true">→</span>
+          </Link>
+          <button
+            type="button"
+            className="menu-btn"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
           >
-            Get Started
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    {/* Rendered outside <header>: its backdrop-filter would otherwise clip this fixed overlay. */}
+    {open && (
+        <nav id="mobile-nav" className="mnav" aria-label="Mobile">
+          {LINKS.map((l) => (
+            <Link key={l.to} to={l.to} onClick={() => setOpen(false)}>{l.label}</Link>
+          ))}
+          <Link className="btn" to="/contact" onClick={() => setOpen(false)}>
+            Start a project <span className="ar" aria-hidden="true">→</span>
           </Link>
         </nav>
-
-        <button
-          className="md:hidden p-2 -mr-2 text-black transition-transform active:scale-95 z-50 relative"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle Menu"
-        >
-          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </div>
-
-      {open && (
-        <div className="fixed top-0 left-0 right-0 bottom-0 bg-white z-40 flex flex-col pt-28 px-8 pb-12 md:hidden overflow-y-auto">
-          <nav className="flex flex-col gap-8 flex-1">
-            {NAV_LINKS.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.to === '/'}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `text-3xl tracking-wide font-light ${isActive ? 'font-normal' : ''}`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
-            <Link
-              to="/contact"
-              onClick={() => setOpen(false)}
-              className="text-3xl tracking-wide font-light"
-            >
-              Contact
-            </Link>
-          </nav>
-        </div>
       )}
-    </header>
+    </>
   )
 }
