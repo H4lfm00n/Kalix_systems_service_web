@@ -4,14 +4,16 @@ Marketing / sales site for `services.kalixsystems.com` — guides prospective
 services customers through what KĀLIX Systems offers, how engagements work,
 proof of past work, and a detailed project intake form.
 
-Built with React + Vite + Tailwind CSS to match the visual language of
-[kalixsystems.com](https://kalixsystems.com) (Montserrat display type, Inter
-body text, monochrome + hairline-grid sections).
+Built with React + Vite. The look (paper and ink, one orange accent, Archivo +
+IBM Plex Mono) lives in `src/styles/site.css`. The home hero is a live,
+real-scale three.js scene per industry (`src/three/heroScene.js`), loaded lazily
+after a poster image; phones, slow connections and machines without WebGL keep
+the poster.
 
 ## Pages
 
 - `/` — Home
-- `/services` — detailed service offerings + engagement models
+- `/services` — what we build, plus one section per industry (`#manufacturing`, …)
 - `/process` — how engagements are run, FAQ
 - `/case-studies` — proof of work
 - `/about` — company + founders
@@ -24,6 +26,12 @@ npm install
 npm run dev       # local dev server
 npm run build     # production build -> dist/
 ```
+
+## 3D assets
+
+`public/3d/` holds the hero's models (`.glb`), textures (`.webp`), sky (`.hdr`)
+and pre-rendered stills (poster and industry cards). Models and textures are
+CC0 from [Poly Haven](https://polyhaven.com). Copy lives in `src/data/content.js`.
 
 ## Config
 

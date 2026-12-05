@@ -1,22 +1,10 @@
 @tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  font-family: 'Inter', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 ::selection {
-  background: black;
-  color: white;
-}
-
-.font-display {
-  font-family: 'Montserrat', sans-serif;
+  background: #121211;
+  color: #F6F5F2;
 }

@@ -12,10 +12,10 @@ import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col font-sans text-black">
+    <>
       <ScrollToTop />
       <Navbar />
-      <main className="flex-1">
+      <main>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
@@ -27,6 +27,6 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-    </div>
+    </>
   )
 }
